@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_feature-prettytable-rst_style_composition-logic_algorithm-f2051bf0_goldeneye_7lxk8pjj/repo  (read & edit files here)
+- Docker container: bugbash-0b84ab4b  (test here, repo mounted at /repo)
+
+## Problem Statement
+## RST table formatting looks wrong after upgrading
+
+Hi, I just upgraded prettytable to the latest version and noticed that my RST-formatted tables look different than before. The cell contents used to be centered in each column, but now everything is shoved to the left side.
+
+I'm generating documentation tables for a Sphinx project and after upgrading the package, all my RST tables have left-aligned data instead of centered. The headers still look okay but all the data values are left-justified now.
+
+For example, I have a table with some short values in wider columns and they used to be nicely centered, but now they're all pushed to the left with trailing spaces. This is messing up how my docs render because the RST output changed.
+
+I haven't changed any of my code - I literally just did a pip upgrade and re-ran my doc generation script. Everything else about the tables looks fine (borders, header separators, etc.), it's specifically the alignment of the content inside the cells that changed.
+
+Maybe something changed in the RST rendering defaults? Or could this be related to some dependency update? I'm on Python 3.10 on Ubuntu if that matters.
+
+This is kind of a blocker for me because my CI pipeline compares generated docs against reference files and all the RST tables are failing the diff check now.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-0b84ab4b bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-rst_style_composition-logic_algorithm-f2051bf0_goldeneye_7lxk8pjj/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-0b84ab4b bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_rst.py::test_rst_style_does_not_leak tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-rst_style_composition-logic_algorithm-f2051bf0_goldeneye_7lxk8pjj/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-rst_style_composition-logic_algorithm-f2051bf0_goldeneye_7lxk8pjj/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-0b84ab4b bash -c "cd /repo && python3 -m pytest tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_rst.py::test_rst_style_does_not_leak tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[RST] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-prettytable-rst_style_composition-logic_algorithm-f2051bf0_goldeneye_7lxk8pjj/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
